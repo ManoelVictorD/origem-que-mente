@@ -31,9 +31,9 @@ jobs:
         run: npm run perf-budget
       - name: CLI nos exemplos
         run: |
-          node bin/origem-que-mente.mjs examples/pagina-assinada.html --sw-conhecido /sw.js
-          node bin/origem-que-mente.mjs examples/pagina-exposta.html && exit 1 || test $? -eq 2
-          node bin/origem-que-mente.mjs examples/configuracao do agente-espelho.json --json > /dev/null && exit 1 || test $? -eq 1
+          node bin/origem-que-mente.mjs examples/corrigido.txt
+          node bin/origem-que-mente.mjs examples/vulneravel.txt && exit 1 || test $? -eq 2
+          node bin/origem-que-mente.mjs examples/corrigido.txt --json > /dev/null
   fuzz-mutacao:
     name: Fuzz e mutacao
     runs-on: ubuntu-latest

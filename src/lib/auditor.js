@@ -137,7 +137,7 @@ export function analisar(entrada, opcoes = {}) {
     formato: /[{[]/.test(texto.trim()[0]) ? "configuração" : "código ou descrição",
     resumo: {
       linhas: texto.split("\n").length,
-      críticos: achados.filter((a) => a.severidade === "critico").length,
+      criticos: achados.filter((a) => a.severidade === "critico").length,
       altos: achados.filter((a) => a.severidade === "alto").length,
       medios: achados.filter((a) => a.severidade === "medio").length,
       fonte: `${FONTE_CASO.titulo} (${FONTE_CASO.dataPublicacao})`,

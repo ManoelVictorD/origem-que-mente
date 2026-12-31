@@ -23,7 +23,7 @@ function renderizar(resultado) {
   $("vazio").hidden = true;
   $("resultado").hidden = false;
   $("nota").textContent = String(resultado.nota);
-  $("classificacao").textContent = "Classificação: " + resultado.classificacao + ".";
+  $("classificacao").textContent = "Classificação: " + ({ critica: "crítica", alta: "alta", media: "média", "sem achados": "sem achados" }[resultado.classificacao] || resultado.classificacao) + ".";
   $("resumo").textContent = resultado.resumo.linhas + " linha(s), "
     + resultado.resumo.criticos + " crítico(s), " + resultado.resumo.altos
     + " alto(s), " + resultado.resumo.medios + " médio(s). Fonte: " + resultado.resumo.fonte + ".";
@@ -40,7 +40,7 @@ function renderizar(resultado) {
     const li = document.createElement("li");
     li.className = achado.severidade;
     const titulo = document.createElement("strong");
-    titulo.textContent = "[" + achado.severidade + "] " + achado.codigo + " " + achado.titulo + " (" + achado.alvo + ")";
+    titulo.textContent = "[" + ({ critico: "crítico", alto: "alto", medio: "médio", baixo: "baixo" }[achado.severidade] || achado.severidade) + "] " + achado.codigo + " " + achado.titulo + " (" + achado.alvo + ")";
     const detalhe = document.createElement("span");
     detalhe.textContent = achado.detalhe;
     const correcao = document.createElement("span");
