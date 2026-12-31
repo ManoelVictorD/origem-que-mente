@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origem que Mente: auditoria do agente local</title>
+<meta name="description" content="Auditor local que aponta quando a API do agente em 127.0.0.1 confia só no cabeçalho Origin, sem token, e mostra a correção em camadas.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#4a2c1a">
+<link rel="icon" href="public/icons/icon-192.png" type="image/png">
+<link rel="manifest" href="public/manifest.webmanifest">
+<link rel="stylesheet" href="src/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Origem que Mente">
+<meta property="og:description" content="Origin declarado não é identidade: audite o agente local antes que a página web chame por você.">
+<meta property="og:url" content="https://manoelvictord.github.io/origem-que-mente/">
+</head>
+<body>
+<a class="pular" href="#auditoria">Pular para a auditoria</a>
+<header class="portaria">
+  <p class="portaria-marca">Portaria do agente local</p>
+  <nav aria-label="Seções"><a href="#auditoria">Auditoria</a><a href="#matriz">Matriz</a><a href="#correcao">Correção</a></nav>
+</header>
+<div class="topo">
+  <div>
+    <h1>origem<br>que mente</h1>
+    <p class="subtitulo">O agente roda em 127.0.0.1 e acha que está seguro porque confere o cabeçalho Origin. Origin é declaração de quem chama: fora do navegador se forja com uma linha, e dentro dele basta a checagem aceitar a origem errada para a página web chamar o agente como se fosse a interface legítima.</p>
+    <p class="fonte">Caso: CVE-2026-160695, publicado em 28/12/2026. API local sem autenticação confiava só na origem, que aceitava origem indevida.</p>
+  </div>
+  <div class="cracha" aria-hidden="true">
+    <div class="cracha-cartao">
+      <p class="cracha-rotulo">crachá declarado</p>
+      <p class="cracha-origem">Origin: interface.exemplo</p>
+      <p class="cracha-veredito" id="cracha-veredito">sem token, sem entrada</p>
+      <div class="cracha-codigo"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <p class="cracha-nota">Crachá bonito não prova identidade. Quem prova é o token que só a interface legítima conhece.</p>
+  </div>
+</div>
+<main>
+  <section id="auditoria" aria-labelledby="titulo-auditoria">
+    <h2 id="titulo-auditoria">Auditar a configuração</h2>
+    <p>Cole o trecho do servidor local, a configuração ou a descrição das rotas. A auditoria roda neste navegador, sem rede, sem executar código e sem contatar agente nenhum. Não cole token de verdade: troque o valor por um exemplo.</p>
+    <div class="exemplos" role="group" aria-label="Exemplos prontos">
+      <button type="button" data-exemplo="vulneravel">Exemplo vulnerável</button>
+      <button type="button" data-exemplo="parcial">Exemplo parcial</button>
+      <button type="button" data-exemplo="corrigido">Exemplo corrigido</button>
+    </div>
+    <label for="entrada">Configuração ou trecho do agente local</label>
+    <textarea id="entrada" rows="12" spellcheck="false" placeholder="host: '127.0.0.1' e as regras de origem, token e rotas..."></textarea>
+    <div class="acoes">
+      <button type="button" id="auditar">Auditar agora</button>
+      <button type="button" id="limpar" class="secundario">Limpar</button>
+      <button type="button" id="exportar-md" class="secundario">Exportar relatório</button>
+      <button type="button" id="exportar-json" class="secundario">Exportar JSON</button>
+    </div>
+    <p class="estado" id="estado" role="status" aria-live="polite">Pronto para auditar.</p>
+    <div id="vazio" class="vazio">Nenhuma auditoria ainda. Use um exemplo pronto ou cole a configuração do seu agente local.</div>
+    <div id="resultado" hidden>
+      <p class="nota-grande"><span id="nota">0</span><span class="nota-unidade">de 100</span></p>
+      <p id="classificacao"></p>
+      <p id="resumo"></p>
+      <h3>Achados</h3>
+      <ul id="achados" class="achados"></ul>
+    </div>
+  </section>
+  <section id="matriz" aria-labelledby="titulo-matriz">
+    <h2 id="titulo-matriz">Matriz de decisão</h2>
+    <p>Cinco perguntas decidem se a portaria presta. A matriz abaixo lê o texto auditado e declara o que está presente, ausente ou não declarado, sem presumir o que o texto não diz.</p>
+    <table><thead><tr><th>Condição</th><th>Estado no texto</th></tr></thead><tbody id="matriz-corpo"></tbody></table>
+  </section>
+  <section id="correcao" aria-labelledby="titulo-correcao">
+    <h2 id="titulo-correcao">Correção em camadas</h2>
+    <ol id="roteiro"></ol>
+    <h3>Prova adversária mínima</h3>
+    <ul>
+      <li>Página de outra origem chamando a rota sensível: recusa.</li>
+      <li>Origem forjada fora do navegador, sem token: recusa.</li>
+      <li>Host trocado apontando para 127.0.0.1: recusa antes de rotear.</li>
+      <li>WebSocket sem token: aperto de mão recusado.</li>
+      <li>Interface legítima com token e origem exata: passa e fica registrada sem segredo.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>Origem que Mente é projeto aberto (MIT) de Manoel Victor Duarte. Auditoria sobre texto colado: nenhum agente real é contatado, nenhum código é executado e nenhuma exploração é feita.</p>
+  <p><a href="https://github.com/ManoelVictorD/origem-que-mente">Código e documentação no GitHub</a></p>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

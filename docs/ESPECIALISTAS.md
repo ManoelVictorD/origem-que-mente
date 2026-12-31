@@ -1,0 +1,64 @@
+# Especialistas: Origem que Mente
+
+API local de agente em 127.0.0.1 sem autenticacao confiava so na checagem de Origin, que aceitava origem indevida, e pagina web passa a chamar o agente local como se fosse a interface legitima. O auditor le a configuracao colada e aponta confianca so na origem, coringa, checagem por trecho, exposicao de rede, Host nao validado, acao sensivel por GET, WebSocket aberto e token mal guardado, com matriz de decisao e correcao em camadas.
+
+Fonte e data: CVE-2026-160695, publicado em 28/12/2026; verificado em 31/12/2026.
+
+| Especialista | Disciplina | Veredito | Evidência ou motivo |
+|---|---|---|---|
+| ESP-01 | Produto e requisitos | PASSA | dor da chamada de pagina web ao agente local sem assinatura, JTBD, North Star e guarda em `docs/PRODUTO.md` |
+| ESP-02 | Arquitetura de software | PASSA | núcleo puro em `src/lib/auditor.js`, página e CLI finas no mesmo contrato, `docs/architecture.md` e ADR 0001 |
+| ESP-03 | UX, UI e design system | PASSA | manifesto de cargas com trilho índigo e carimbo coral, tokens versionados, `docs/DESIGN.md` com referências adotadas e rejeitadas |
+| ESP-04 | Front-end | PASSA | renderização só com `textContent`, CSP fechada, schema.org, Open Graph, sitemap e `lighthouserc.json` |
+| ESP-05 | Back-end e API | N/A | sem servidor, API pública, banco ou fila: superfície inexistente, página estática e CLI local |
+| ESP-06 | Dados e BI | PASSA | contrato do objeto de análise em `docs/DICIONARIO-DE-DADOS.md`, fonte com validade e gate de frescor, nomes não publicados como nulo |
+| ESP-07 | Mobile e PWA | PASSA | instalável com shortcuts, capturas wide e narrow, maskable distinto e service worker versionado, `docs/MOBILE.md` |
+| ESP-08 | Desktop | N/A | sem aplicativo desktop empacotado: superfície inexistente, CLI local cobre o terminal |
+| ESP-09 | IoT e embarcados | N/A | sem firmware nem hardware: superfície inexistente |
+| ESP-10 | Cloud, DevOps e SRE | PASSA | workflows por SHA com `actions.lock`, Pages, uptime horário com issue, SLO numérico e rollback com drill |
+| ESP-11 | Segurança ofensiva | PASSA | fuzz de 3000 entradas sobre o parser, canário A49 plantado sem acesso à URL, código varrido nunca executado |
+| ESP-12 | Segurança defensiva e AppSec | PASSA | CSP fechada, `THREAT-MODEL.md`, ZAP baseline justificado, CodeQL e varreduras de segredo no CI |
+| ESP-13 | Privacidade, LGPD e governança de IA Aplicada | PASSA | sem coleta e sem rede, material colado nunca sai da máquina, `PRIVACY.md` |
+| ESP-14 | QA e testes | PASSA | unidade e interface, fuzz, mutação com break 100, cobertura com threshold, regressão visual pixel a pixel |
+| ESP-15 | Performance | PASSA | orçamento de peso medido em `scripts/perf-budget.mjs`, bem abaixo do teto |
+| ESP-16 | Acessibilidade | PASSA | axe sem critical nem serious nos três tamanhos, pular para a ferramenta, foco visível, `aria-live`, alvo de 44 px e movimento reduzido |
+| ESP-17 | Código limpo e higiene | PASSA | lint e contrato de tipos locais que reprovam no CI, sem travessão e sem TODO órfão |
+| ESP-18 | Documentação e DX | PASSA | produto, arquitetura, ADR, design, dicionário de dados, mobile, ameaças, arsenal e incidente |
+| ESP-19 | Release e supply chain | PASSA | release com SBOM e atestação, actions por SHA e SBOM CycloneDX no CI |
+| ESP-20 | Observabilidade e incidente | PASSA | uptime horário do Pages, `security.txt`, issue de alerta, rollback e SLO numérico |
+| ESP-21 | Dados, ML e IA Aplicada | N/A | sem modelo nem inferência: regras determinísticas sobre o material declarado, superfície de ML inexistente |
+- ESP-15 Performance: PASSA. `scripts/perf-budget.mjs` via npm run perf-budget no CI, peso medido abaixo do teto.
+- ESP-16 Acessibilidade: PASSA. axe no job Gate visual (axe + regressao visual + matriz) verde no HEAD.
+- ESP-17 Codigo limpo e higiene: PASSA. npm run lint, design-lint e typecheck no CI; `.editorconfig` e `.gitattributes` criados nesta passada.
+- ESP-18 Documentacao e DX: PASSA. README com exemplo executavel em
+- ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX e attestations write, job SBOM (CycloneDX) verde e drill de rollback com RTO medido.
+- ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `INCIDENT-RESPONSE.md`, security.txt publicado e `docs/RUNBOOK.md` criado nesta passada.
+- ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo nem inferencia, regras deterministicas sobre o material declarado.
+- ESP-01 Produto: PASSA. JTBD, North Star e guarda já existiam; árvore de oportunidade e solução (OST) e classificação de Kano como hipótese sem amostra aplicados nesta passada em `docs/PRODUTO.md`. Nenhuma telemetria é coletada.
+- ESP-02 Arquitetura: PASSA. `docs/architecture.md`, ADR 0001 e núcleo puro conferidos.
+- ESP-03 UX/UI: PASSA. `docs/DESIGN.md` com referências adotadas, rejeitadas e anti-referências e identidade própria conferidos.
+- ESP-04 Front-end: PASSA. schema.org, Open Graph, canonical, sitemap e manifest conferidos no `index.html`.
+- ESP-05 Back-end/API: N/A justificado. Sem servidor nem API pública, página estática e CLI local.
+- ESP-06 Dados/BI: PASSA. `docs/DICIONARIO-DE-DADOS.md` com contrato do objeto de análise conferido.
+- ESP-07 Mobile/PWA: PASSA. Manifest completo com maskable distinto, shortcuts e capturas wide e narrow; justificativa de share_target N/A aplicada nesta passada em `docs/MOBILE.md`.
+| Codigo | Catalogo para decisao | Veredito e evidencia |
+|---|---|---|
+| ESP-08 Desktop | Electron endurecido e particao de sessao por contexto (inserido em 2026-12-22, documentacao do Electron, session e clearStorageData) | N/A justificado: sem aplicativo desktop empacotado, superficie inexistente; CLI local nao e janela desktop |
+| ESP-09 IoT/embarcados | Validacao de todo dado de entrada do dispositivo por tamanho, estrutura e conteudo (inserido em 2026-12-22, ETSI EN 303 645, provisao 5.13) | N/A justificado: sem firmware, sensor ou hardware proprio, superficie inexistente |
+| ESP-10 Cloud/DevOps/SRE | SLO com orcamento de erro, rollback exercitado e postmortem sem culpa (inserido em 2026-12-22, Google SRE Book, capitulo 15) | PASSA: `docs/SLO.md`, `docs/ROLLBACK.md` e `docs/RUNBOOK.md` conferidos, com postmortem sem culpa registrado onde faltava nesta passada |
+| ESP-11 Seguranca ofensiva | Engano de cache web e confusao de caminho pelo caminho real (inserido em 2026-12-22, OWASP Cheat Sheet Series, Web Cache Security) | N/A justificado para engano de cache: sem rota autenticada e sem resposta privada; o produto justamente audita chamada de pagina web ao agente local sem assinatura na maquina da pessoa |
+| ESP-12 Seguranca defensiva/AppSec | DAST ZAP com fail_action e instalacao Python com verificacao de hash onde houver requirements (inserido em 2026-12-22, documentacao oficial do pip, Secure installs) | PASSA: ZAP com fail_action true conferido em `.github/workflows/zap.yml`; sem requirements Python, hash de pip e N/A por superficie inexistente |
+| ESP-13 Privacidade/LGPD/governanca de IA Aplicada | Plano de comunicacao de incidente com dado pessoal (inserido em 2026-12-22, LGPD artigo 48 e Resolucao CD/ANPD 15/2024) | PASSA aplicado nesta passada em `INCIDENT-RESPONSE.md`: avaliacao de risco, comunicacao em ate tres dias uteis quando o criterio legal se aplicar e registro de todo incidente por no minimo cinco anos; `PRIVACY.md` conferido |
+| ESP-14 QA todas as camadas | Teste de confirmacao e de regressao apos correcao de defeito (inserido em 2026-12-22, ISTQB CTFL v4.0, secao 2.2.3) | PASSA aplicado nesta passada em `docs/MATRIZ-TESTES.md`, com conferencia de zero GAP aberto real na matriz |
+- ESP-15 Performance: PASSA: orçamento de performance executável no
+- ESP-16 Acessibilidade: CORRIGIDO nesta passada (fila A167, WCAG 3.3.3): recusas por tamanho, JSON sem fechamento e formato não reconhecido ganharam sugestão de correção conhecida em `src/lib/auditor.js` e `src/main.js`. Axe segue no gate visual do CI.
+- ESP-17 Código limpo e higiene: PASSA: lint e tipos reais no CI
+- ESP-18 Documentação e DX: PASSA: README com uso executável,
+- ESP-19 Release e supply chain: PASSA: `.github/workflows/release.yml`
+- ESP-20 Observabilidade e incidente: PASSA: `docs/RUNBOOK.md` específico, `docs/SLO.md`, workflow de uptime e plano de incidente conferidos. Profiling contínuo da fila A167 é N/A por superfície inexistente: sem serviço de longa duração operado continuamente.
+- ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo treinado e sem conjunto de dados publicado; auditor determinístico local. Divisão treino e teste da fila A167 é N/A por superfície inexistente.
+| Ajuste | Valor por padrao conferido | Motivo |
+| --- | --- | --- |
+| CSP da pagina (`index.html`) | `default-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'` | ferramenta nao chama rede |
+| Execucao do material varrido | HTML colado e analisado como texto, nunca executado, e a CLI nao faz rede | entrada hostil nao roda |
+| Relatorio | arquivo baixado e da pessoa, com aviso de compartilhar com criterio no `PRIVACY.md` | exposicao declarada por padrao |

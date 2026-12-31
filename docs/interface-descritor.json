@@ -1,0 +1,13 @@
+{
+  "projeto": "origem-que-mente",
+  "arquetipo": "portaria com cracha declarado: titulo serifado a esquerda, cartao de cracha girado a direita, secoes com topo azul cobalto",
+  "objeto_assinatura": "cracha de visitante com Origin declarado, veredito sem token sem entrada e codigo de barras desenhado em CSS",
+  "paleta": {
+    "papel": "#f7efe3",
+    "couro": "#4a2c1a",
+    "cobalto": "#1d4e89",
+    "alerta": "#a31621"
+  },
+  "tipografia": "serifada de sistema nos titulos, texto de sistema no corpo, monoespacada no cracha e na entrada",
+  "anti_referencia": "nada de terminal, cadeado generico, escudo ou painel de cards iguais; a metafora e portaria e cracha"
+}
