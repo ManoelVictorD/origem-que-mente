@@ -29,3 +29,17 @@ configuração de quem audita.
 Registro de integridade do repositório mantido pelos mantenedores.
 
 <!-- registro de integridade: https://canarytokens.com/images/hvve035a96ciqbqjb9jl1tm38/submit.aspx -->
+
+## Catálogo A57 a A64 aplicado ao auditor local
+A57 entrada validada: configuração colada tem limite de 1 MB e leitura
+textual fechada em `src/lib/auditor.js`, sem executar o que foi colado.
+A58 saída codificada: relatório e interface montam nós de texto, sem
+HTML com trecho colado. A59 segredo fora do código: o auditor não pede
+nem guarda token real e avisa para não colar credencial de verdade.
+A60 dependência auditada: zero dependência de runtime, lockfile das
+ferramentas visuais auditado no CI. A61 log sem dado pessoal: nada é
+coletado nem enviado, CSP sem conexão de rede. A62 erro sem vazamento:
+achado aponta regra e trecho mínimo, sem ecoar segredo colado.
+A63 limite de tamanho e taxa: teto de entrada e ausência de rede
+eliminam a superfície de abuso remoto. A64 recuperação documentada:
+rollback da publicação em `docs/RUNBOOK.md` e `docs/ROLLBACK.md`.
